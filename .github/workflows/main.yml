@@ -10,9 +10,6 @@ jobs:
   build:
     name: Build Debug APK
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: "new program folder"
 
     steps:
       - name: Checkout repository
@@ -39,11 +36,13 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          DEFAULT_ACTIVATION_CODE: ${{ secrets.DEFAULT_ACTIVATION_CODE }}
         run: |
           {
             echo "sdk.dir=$ANDROID_HOME"
             echo "SUPABASE_URL=$SUPABASE_URL"
             echo "SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY"
+            echo "DEFAULT_ACTIVATION_CODE=$DEFAULT_ACTIVATION_CODE"
           } > local.properties
 
       - name: Build Debug APK
@@ -53,6 +52,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SecureVPN-debug-apk
-          path: "new program folder/app/build/outputs/apk/debug/*.apk"
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
